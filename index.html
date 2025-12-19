@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ================================
+     MÉTADONNÉES SEO ESSENTIELLES
+     ================================ -->
+    <meta name="description" content="Guide complet pour débutants : comprendre le format JSON et MySQL avec exemples pratiques, exercices interactifs et visualisations. Apprenez les bases de données simplement.">
+    <meta name="keywords" content="JSON, MySQL, base de données, tutoriel débutant, guide JSON, apprentissage SQL, format JSON, développement web, programmation, cours JSON, cours MySQL">
+    <meta name="author" content="MODE 83 - Centre de formation digitale">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://votre-domaine.fr/json-mysql-guide">
+    
+    <!-- ================================
+     OPEN GRAPH (Facebook, LinkedIn)
+     ================================ -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Comprendre le format JSON et MySQL - Guide débutant">
+    <meta property="og:description" content="Guide complet pour débutants : comprendre le format JSON et MySQL avec exemples pratiques et exercices interactifs.">
+    <meta property="og:url" content="https://votre-domaine.fr/json-mysql-guide">
+    <meta property="og:site_name" content="MODE 83 Formation">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:image" content="https://votre-domaine.fr/images/json-mysql-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Guide JSON et MySQL pour débutants">
+    
+    <!-- ================================
+     TWITTER CARD
+     ================================ -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Comprendre le format JSON et MySQL - Guide débutant">
+    <meta name="twitter:description" content="Guide complet pour débutants : comprendre le format JSON et MySQL avec exemples pratiques et exercices interactifs.">
+    <meta name="twitter:image" content="https://votre-domaine.fr/images/json-mysql-preview.jpg">
+    <meta name="twitter:image:alt" content="Guide JSON et MySQL pour débutants">
+    
+    <!-- ================================
+     FAVICON & THEME COLOR
+     ================================ -->
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+    <meta name="theme-color" content="#1e3a8a">
+    
+    <title>Comprendre le format JSON et MySQL - Guide débutant complet | MODE 83</title>
+    
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- CSS externe -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ================================
+         SKIP LINK (Accessibilité)
+         ================================ -->
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    <!-- Indicateur de progression du scroll -->
+    <div class="scroll-indicator" id="scrollIndicator" role="progressbar" aria-label="Progression de lecture" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+    <!-- Flèche animée scroll down -->
+    <button class="scroll-arrow" id="scrollArrow" aria-label="Faire défiler vers le bas">
+        <i class="bi bi-arrow-down-circle-fill" aria-hidden="true"></i>
+    </button>
+
+    <!-- Header Principal -->
+    <header class="main-header" role="banner">
+        <h1><i class="bi bi-filetype-json" aria-hidden="true"></i> Le format JSON expliqué simplement</h1>
+        <p class="subtitle">📚 Comprendre JSON et son interaction avec MySQL pour les débutants</p>
+        <p class="subtitle">✂️ Exemple : Gestion des clients d'un salon de coiffure</p>
+    </header>
+
+    <!-- Conteneur Principal -->
+    <div class="container" id="main-content" role="main">
+        
+        <!-- =============================================
+             SECTION 1 : QU'EST-CE QUE JSON ?
+        ============================================= -->
+        <section class="section-card fade-in-section" aria-labelledby="section1-title">
+            <div class="section-header">
+                <i class="bi bi-question-circle section-icon" aria-hidden="true"></i>
+                <h2 class="section-title" id="section1-title">1. Qu'est-ce que le format JSON ?</h2>
+            </div>
+            <div class="section-content">
+                <p><strong>JSON</strong> signifie <span class="badge-custom">JavaScript Object Notation</span></p>
+                
+                <p style="margin-top: 1.5rem;">
+                    C'est un format de texte simple et léger pour échanger des données entre différents systèmes informatiques. <br> 
+                    Imaginez JSON comme un <strong>carnet de notes organisé</strong> où les informations sont écrites de manière claire et structurée.
+                </p>
+
+                <div class="highlight-box" role="complementary" aria-label="Analogie explicative">
+                    <p><strong><i class="bi bi-lightbulb-fill" aria-hidden="true"></i> Analogie simple :</strong></p>
+                    <p>Si vous voulez noter les informations d'un client sur papier, vous écririez :</p>
+                    <p><em>Nom : Bismuth<br>
+                    Prénom : Paul<br>
+                    Téléphone : 06 12 34 56 78<br>
+                    Email : paul.bismuthn@gmail.com</em></p>
+                    <p>JSON fait exactement la même chose, mais dans un format que les ordinateurs comprennent parfaitement !</p>
+                </div>
+
+                <h3 style="margin-top: 2rem; color: var(--accent-primary);"><i class="bi bi-gear-fill" aria-hidden="true"></i> Pourquoi utiliser JSON ?</h3>
+                <ul style="margin-top: 1rem; line-height: 2;">
+                    <li>📖 <strong>Facile à lire</strong> pour les humains ET les ordinateurs</li>
+                    <li>🪶 <strong>Léger</strong> : prend peu d'espace de stockage</li>
+                    <li>🌐 <strong>Universel</strong> : fonctionne avec tous les langages (PHP, JavaScript, Python, etc.)</li>
+                    <li>💾 <strong>Parfait pour sauvegarder et transférer des données</strong></li>
+                    <li>🔄 <strong>Idéal pour exporter/importer des bases de données</strong></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- =============================================
+             SECTION 2 : EXEMPLE DE FICHIER JSON
+        ============================================= -->
+        <section class="section-card fade-in-section" aria-labelledby="section2-title">
+            <div class="section-header">
+                <i class="bi bi-file-earmark-code section-icon" aria-hidden="true"></i>
+                <h2 class="section-title" id="section2-title">2. À quoi ressemble un fichier JSON ?</h2>
+            </div>
+            <div class="section-content">
+                <p>Voici un exemple concret avec des clients d'un <strong>salon de coiffure</strong> :</p>
+
+                <div class="code-block" role="region" aria-label="Exemple de code JSON">
+                    <pre><code>{
+  <span class="json-key">"clients"</span>: [
+    {
+      <span class="json-key">"id"</span>: <span class="json-number">1</span>,
+      <span class="json-key">"nom"</span>: <span class="json-string">"Bismuth"</span>,
+      <span class="json-key">"prenom"</span>: <span class="json-string">"Paul"</span>,
+      <span class="json-key">"telephone"</span>: <span class="json-string">"06 12 34 56 78"</span>,
+      <span class="json-key">"email"</span>: <span class="json-string">"paul.bismuthn@gmail.com"</span>,
+      <span class="json-key">"date_inscription"</span>: <span class="json-string">"2025-12-15"</span>,
+      <span class="json-key">"client_fidele"</span>: <span class="json-boolean">true</span>
+    },
+    {
+      <span class="json-key">"id"</span>: <span class="json-number">2</span>,
+      <span class="json-key">"nom"</span>: <span class="json-string">"Ben Amor"</span>,
+      <span class="json-key">"prenom"</span>: <span class="json-string">"Aymen"</span>,
+      <span class="json-key">"telephone"</span>: <span class="json-string">"06 98 76 54 32"</span>,
+      <span class="json-key">"email"</span>: <span class="json-string">"aymen.benamor@gmail.com"</span>,
+      <span class="json-key">"date_inscription"</span>: <span class="json-string">"2025-12-20"</span>,
+      <span class="json-key">"client_fidele"</span>: <span class="json-boolean">false</span>
+    },
+    {
+      <span class="json-key">"id"</span>: <span class="json-number">3</span>,
+      <span class="json-key">"nom"</span>: <span class="json-string">"Wlosniewski"</span>,
+      <span class="json-key">"prenom"</span>: <span class="json-string">"Kevin"</span>,
+      <span class="json-key">"telephone"</span>: <span class="json-string">"07 11 22 33 44"</span>,
+      <span class="json-key">"email"</span>: <span class="json-string">"kevin.wlosniewski@gmail.com"</span>,
+      <span class="json-key">"date_inscription"</span>: <span class="json-string">"2025-12-10"</span>,
+      <span class="json-key">"client_fidele"</span>: <span class="json-boolean">true</span>
+    }
+  ]
+}</code></pre>
+                </div>
+
+                <div class="highlight-box" role="complementary" aria-label="Explication de la structure JSON">
+                    <p><strong><i class="bi bi-info-circle-fill" aria-hidden="true"></i> Décryptage :</strong></p>
+                    <ul style="margin-top: 1rem;">
+                        <li>Les <span class="json-key" style="color: #60a5fa;">noms en bleu</span> sont les <strong>clés</strong> (comme les titres des colonnes)</li>
+                        <li>Les <span class="json-string" style="color: #34d399;">textes en vert</span> sont les <strong>valeurs textuelles</strong> (chaînes de caractères)</li>
+                        <li>Les <span class="json-number" style="color: #fbbf24;">nombres en jaune</span> sont les <strong>valeurs numériques</strong></li>
+                        <li>Les <span class="json-boolean" style="color: #f472b6;">mots en rose</span> sont les <strong>booléens</strong> (true/false = vrai/faux)</li>
+                        <li>Les <strong>{ }</strong> représentent un <strong>objet</strong> (un client)</li>
+                        <li>Les <strong>[ ]</strong> représentent une <strong>liste</strong> (plusieurs clients)</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 2rem; color: var(--accent-primary);"><i class="bi bi-people-fill" aria-hidden="true"></i> Visualisation des clients :</h3>
+                
+                <div class="row" style="margin-top: 1.5rem;">
+                    <div class="col-md-4">
+                        <article class="client-card">
+                            <h4 class="client-name">👤 Paul Bimuth</h4>
+                            <p class="client-info">📞 06 12 34 56 78</p>
+                            <p class="client-info">📧 paul.bimuth@gmail.com</p>
+                            <p class="client-info">📅 Inscrit le : 15/12/2025</p>
+                            <p class="client-info">⭐ Client fidèle</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="client-card">
+                            <h4 class="client-name">👤 Aymen Ben Amor</h4>
+                            <p class="client-info">📞 06 98 76 54 32</p>
+                            <p class="client-info">📧 aymen.benamor@gmail.com</p>
+                            <p class="client-info">📅 Inscrit le : 20/12/2025</p>
+                            <p class="client-info">⚪ Nouveau client</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="client-card">
+                            <h4 class="client-name">👤 Kevin Wlosniewski</h4>
+                            <p class="client-info">📞 07 11 22 33 44</p>
+                            <p class="client-info">📧 kevin.wlosniewski@gmail.com</p>
+                            <p class="client-info">📅 Inscrit le : 10/12/2025</p>
+                            <p class="client-info">⭐ Cliente fidèle</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================
+             SECTION 3 : INTERACTION JSON ET MYSQL
+        ============================================= -->
+        <section class="section-card fade-in-section" aria-labelledby="section3-title">
+            <div class="section-header">
+                <i class="bi bi-database-fill-gear section-icon" aria-hidden="true"></i>
+                <h2 class="section-title" id="section3-title">3. Comment JSON interagit avec MySQL ?</h2>
+            </div>
+            <div class="section-content">
+                <p>
+                    <strong>MySQL</strong> est une base de données qui stocke les informations dans des <strong>tables</strong> 
+                    (comme un grand tableau Excel). JSON permet de faire le pont entre votre application et MySQL.
+                </p>
+
+                <div class="highlight-box" style="margin-top: 2rem;" role="complementary" aria-label="Principe d'interaction">
+                    <p><strong><i class="bi bi-diagram-3-fill" aria-hidden="true"></i> Le principe :</strong></p>
+                    <p>
+                        1️⃣ MySQL stocke les données dans des <strong>tables structurées</strong><br>
+                        2️⃣ JSON permet d'<strong>exporter</strong> ces données dans un fichier texte portable<br>
+                        3️⃣ On peut ensuite <strong>importer</strong> ce fichier JSON pour recréer les données dans MySQL
+                    </p>
+                </div>
+
+                <h3 style="margin-top: 2rem; color: var(--accent-primary);"><i class="bi bi-table" aria-hidden="true"></i> Table MySQL "clients" :</h3>
+                
+                <div style="overflow-x: auto; margin-top: 1.5rem;">
+                    <table class="table table-dark table-bordered" style="background: var(--bg-secondary); color: var(--text-primary);" role="table" aria-label="Exemple de table MySQL clients">
+                        <thead style="background: var(--accent-primary);">
+                            <tr>
+                                <th scope="col">id</th>
+                                <th scope="col">nom</th>
+                                <th scope="col">prenom</th>
+                                <th scope="col">telephone</th>
+                                <th scope="col">email</th>
+                                <th scope="col">date_inscription</th>
+                                <th scope="col">client_fidele</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Bismuth</td>
+                                <td>Paul</td>
+                                <td>06 12 34 56 78</td>
+                                <td>paulbismuth@gmail.com</td>
+                                <td>2025-12-15</td>
+                                <td>✅</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Ben Amor</td>
+                                <td>Aymen</td>
+                                <td>06 98 76 54 32</td>
+                                <td>aymen.benamor@gmail.com</td>
+                                <td>2025-12-20</td>
+                                <td>❌</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Wlosniewski</td>
+                                <td>Kevin</td>
+                                <td>07 11 22 33 44</td>
+                                <td>kevin.wlosniewski@gmail.com</td>
+                                <td>2025-12-10</td>
+                                <td>✅</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p style="margin-top: 2rem;">
+                    <i class="bi bi-arrow-left-right" style="font-size: 2rem; color: var(--accent-success);" aria-hidden="true"></i>
+                    <strong style="color: var(--accent-success);">Cette table MySQL peut être transformée en fichier JSON et vice-versa !</strong>
+                </p>
+            </div>
+        </section>
+
+        <!-- =============================================
+             SECTION 4 : PROCESSUS EXPORT/IMPORT
+        ============================================= -->
+        <section class="section-card fade-in-section" aria-labelledby="section4-title">
+            <div class="section-header">
+                <i class="bi bi-arrow-repeat section-icon" aria-hidden="true"></i>
+                <h2 class="section-title" id="section4-title">4. Le processus complet : Export → Suppression → Import</h2>
+            </div>
+            <div class="section-content">
+                <p>
+                    Voici comment <strong>sauvegarder, supprimer et restaurer</strong> automatiquement les données 
+                    de votre salon de coiffure avec JSON :
+                </p>
+
+                <div class="process-diagram">
+                    <!-- ÉTAPE 1 : EXPORT -->
+                    <article class="process-step">
+                        <div class="step-number" aria-label="Étape 1">1</div>
+                        <h3 class="step-title"><i class="bi bi-cloud-arrow-up-fill" aria-hidden="true"></i> EXPORT : Sauvegarder en JSON</h3>
+                        <p class="step-description">
+                            <strong>Objectif :</strong> Exporter tous les clients de la base de données MySQL vers un fichier JSON.
+                        </p>
+                        <p class="step-description"><strong>📝 Code PHP pour exporter :</strong></p>
+                        <div class="code-block" style="margin-top: 1rem;" role="region" aria-label="Code PHP export">
+<pre><code><span style="color: #f8719d;">// 1. Connexion à la base de données MySQL</span>
+<span style="color: #60a5fa;">$pdo</span> = new PDO(
+    <span style="color: #34d399;">'mysql:host=localhost;dbname=salon_coiffure'</span>, 
+    <span style="color: #34d399;">'root'</span>, 
+    <span style="color: #34d399;">''</span>
+);
+
+<span style="color: #f8719d;">// 2. Préparation de la requête</span>
+<span style="color: #60a5fa;">$sql</span> = <span style="color: #34d399;">"SELECT * FROM clients"</span>;
+<span style="color: #60a5fa;">$stmt</span> = <span style="color: #60a5fa;">$pdo</span>->prepare(<span style="color: #60a5fa;">$sql</span>);
+
+<span style="color: #f8719d;">// 3. Exécution de la requête préparée</span>
+<span style="color: #60a5fa;">$stmt</span>->execute();
+
+<span style="color: #f8719d;">// 4. Récupération des résultats</span>
+<span style="color: #60a5fa;">$clients</span> = <span style="color: #60a5fa;">$stmt</span>->fetchAll(PDO::FETCH_ASSOC);
+
+<span style="color: #f8719d;">// 5. Conversion en JSON</span>
+<span style="color: #60a5fa;">$json_data</span> = json_encode(
+    [<span style="color: #34d399;">'clients'</span> => <span style="color: #60a5fa;">$clients</span>],
+    JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
+);
+
+<span style="color: #f8719d;">// 6. Enregistrement dans un fichier</span>
+file_put_contents(
+    <span style="color: #34d399;">'clients_backup.json'</span>,
+    <span style="color: #60a5fa;">$json_data</span>
+);
+
+echo <span style="color: #34d399;">"✅ Export réussi ! Fichier créé : clients_backup.json"</span>;</code></pre>
+</div>
+
+                        <p class="step-description" style="margin-top: 1.5rem;">
+                            <strong>✅ Résultat :</strong> Un fichier <code>clients_backup.json</code> est créé avec tous les clients sauvegardés !
+                        </p>
+                    </article>
+
+                    <div class="arrow-down" aria-hidden="true">
+                        <i class="bi bi-arrow-down-circle-fill"></i>
+                    </div>
+
+                    <!-- ÉTAPE 2 : SUPPRESSION -->
+                    <article class="process-step">
+                        <div class="step-number" aria-label="Étape 2">2</div>
+                        <h3 class="step-title"><i class="bi bi-trash-fill" aria-hidden="true"></i> SUPPRESSION : Vider la table</h3>
+                        <p class="step-description">
+                            <strong>Objectif :</strong> Supprimer tous les clients de la base de données MySQL (pour simuler une perte de données ou un nettoyage).
+                        </p>
+                        <p class="step-description"><strong>📝 Code PHP pour supprimer :</strong></p>
+                        <div class="code-block" style="margin-top: 1rem;" role="region" aria-label="Code PHP suppression">
+<pre><code><span style="color: #f8719d;">// 1. Connexion à la base de données MySQL</span>
+<span style="color: #60a5fa;">$pdo</span> = new PDO(
+    <span style="color: #34d399;">'mysql:host=localhost;dbname=salon_coiffure'</span>, 
+    <span style="color: #34d399;">'root'</span>, 
+    <span style="color: #34d399;">''</span>
+);
+
+<span style="color: #f8719d;">// 2. Préparation de la requête de suppression</span>
+<span style="color: #60a5fa;">$sql_delete</span> = <span style="color: #34d399;">"DELETE FROM clients"</span>;
+<span style="color: #60a5fa;">$stmt_delete</span> = <span style="color: #60a5fa;">$pdo</span>->prepare(<span style="color: #60a5fa;">$sql_delete</span>);
+
+<span style="color: #f8719d;">// 3. Exécution de la requête de suppression</span>
+<span style="color: #60a5fa;">$stmt_delete</span>->execute();
+
+<span style="color: #f8719d;">// 4. Préparation de la requête de réinitialisation de l'auto-increment (optionnel)</span>
+<span style="color: #60a5fa;">$sql_reset</span> = <span style="color: #34d399;">"ALTER TABLE clients AUTO_INCREMENT = 1"</span>;
+<span style="color: #60a5fa;">$stmt_reset</span> = <span style="color: #60a5fa;">$pdo</span>->prepare(<span style="color: #60a5fa;">$sql_reset</span>);
+
+<span style="color: #f8719d;">// 5. Exécution de la réinitialisation</span>
+<span style="color: #60a5fa;">$stmt_reset</span>->execute();
+
+echo <span style="color: #34d399;">"🗑️ Table vidée ! Tous les clients ont été supprimés."</span>;</code></pre>
+</div>
+
+                        <div class="alert-custom" style="margin-top: 1.5rem;" role="alert">
+                            <strong><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i> ATTENTION !</strong><br>
+                            Cette opération supprime définitivement toutes les données. <br> Assurez-vous d'avoir un backup JSON avant !
+                        </div>
+                    </article>
+
+                    <div class="arrow-down" aria-hidden="true">
+                        <i class="bi bi-arrow-down-circle-fill"></i>
+                    </div>
+
+                    <!-- ÉTAPE 3 : IMPORT -->
+                    <article class="process-step">
+                        <div class="step-number" aria-label="Étape 3">3</div>
+                        <h3 class="step-title"><i class="bi bi-cloud-arrow-down-fill" aria-hidden="true"></i> IMPORT : Restaurer depuis JSON</h3>
+                        <p class="step-description">
+                            <strong>Objectif :</strong> Réimporter tous les clients depuis le fichier JSON pour recréer la base de données.
+                        </p>
+                        <p class="step-description"><strong>📝 Code PHP pour importer :</strong></p>
+                        <div class="code-block" style="margin-top: 1rem;" role="region" aria-label="Code PHP import">
+<pre><code><span style="color: #f8719d;">// 1. Connexion à la base de données MySQL</span>
+<span style="color: #60a5fa;">$pdo</span> = new PDO(
+    <span style="color: #34d399;">'mysql:host=localhost;dbname=salon_coiffure'</span>, 
+    <span style="color: #34d399;">'root'</span>, 
+    <span style="color: #34d399;">''</span>
+);
+
+<span style="color: #f8719d;">// 2. Lecture du fichier JSON</span>
+<span style="color: #60a5fa;">$json_content</span> = file_get_contents(<span style="color: #34d399;">'clients_backup.json'</span>);
+<span style="color: #60a5fa;">$data</span> = json_decode(<span style="color: #60a5fa;">$json_content</span>, true);
+
+<span style="color: #f8719d;">// 3. Préparation de la requête d'insertion</span>
+<span style="color: #60a5fa;">$sql</span> = <span style="color: #34d399;">"INSERT INTO clients
+    (id, nom, prenom, telephone, email, date_inscription, client_fidele)
+    VALUES (:id, :nom, :prenom, :telephone, :email, :date_inscription, :client_fidele)"</span>;
+
+<span style="color: #60a5fa;">$stmt</span> = <span style="color: #60a5fa;">$pdo</span>->prepare(<span style="color: #60a5fa;">$sql</span>);
+
+<span style="color: #f8719d;">// 4. Insertion de chaque client</span>
+foreach (<span style="color: #60a5fa;">$data</span>[<span style="color: #34d399;">'clients'</span>] as <span style="color: #60a5fa;">$client</span>) {
+    <span style="color: #60a5fa;">$stmt</span>->execute([
+        <span style="color: #34d399;">':id'</span> => <span style="color: #60a5fa;">$client</span>[<span style="color: #34d399;">'id'</span>],
+        <span style="color: #34d399;">':nom'</span> => <span style="color: #60a5fa;">$client</span>[<span style="color: #34d399;">'nom'</span>],
+        <span style="color: #34d399;">':prenom'</span> => <span style="color: #60a5fa;">$client</span>[<span style="color: #34d399;">'prenom'</span>],
+        <span style="color: #34d399;">':telephone'</span> => <span style="color: #60a5fa;">$client</span>[<span style="color: #34d399;">'telephone'</span>],
+        <span style="color: #34d399;">':email'</span> => <span style="color: #60a5fa;">$client</span>[<span style="color: #34d399;">'email'</span>],
+        <span style="color: #34d399;">':date_inscription'</span> => <span style="color: #60a5fa;">$client</span>[<span style="color: #34d399;">'date_inscription'</span>],
+        <span style="color: #34d399;">':client_fidele'</span> => <span style="color: #60a5fa;">$client</span>[<span style="color: #34d399;">'client_fidele'</span>]
+    ]);
+}
+
+echo <span style="color: #34d399;">"✅ Import réussi ! Tous les clients ont été restaurés."</span>;</code></pre>
+</div>
+
+                        <p class="step-description" style="margin-top: 1.5rem;">
+                            <strong>✅ Résultat :</strong> Tous les clients sont de retour dans la base de données, exactement comme avant la suppression, mais avec un numéro d'ID différent !
+                        </p>
+                    </article>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 3rem;" role="complementary" aria-label="Récapitulatif">
+                    <p><strong><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Récapitulatif du processus :</strong></p>
+                    <ol style="line-height: 2;">
+                        <li><strong>EXPORT</strong> : On sauvegarde les données MySQL dans un fichier JSON (backup)</li>
+                        <li><strong>SUPPRESSION</strong> : On vide la table MySQL (perte de données simulée)</li>
+                        <li><strong>IMPORT</strong> : On restaure les données depuis le fichier JSON → tout revient comme avant !</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================
+             SECTION 5 : AVANTAGES
+        ============================================= -->
+        <section class="section-card fade-in-section" aria-labelledby="section5-title">
+            <div class="section-header">
+                <i class="bi bi-star-fill section-icon" aria-hidden="true"></i>
+                <h2 class="section-title" id="section5-title">5. Pourquoi c'est super utile ?</h2>
+            </div>
+            <div class="section-content">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h3 style="color: var(--accent-success);"><i class="bi bi-shield-check" aria-hidden="true"></i> Sauvegarde des données</h3>
+                        <p>
+                            Vous pouvez créer des backups automatiques de votre base de données. 
+                            Si un problème survient (bug, suppression accidentelle), vous restaurez tout en quelques secondes !
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <h3 style="color: var(--accent-primary);"><i class="bi bi-cloud-upload" aria-hidden="true"></i> Migration de données</h3>
+                        <p>
+                            Vous changez de serveur ou d'hébergeur ? <br> Exportez en JSON, envoyez le fichier, 
+                            importez-le sur le nouveau serveur → migration terminée !
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row" style="margin-top: 2rem;">
+                    <div class="col-md-6">
+                        <h3 style="color: var(--accent-warning);"><i class="bi bi-people-fill" aria-hidden="true"></i> Partage de données</h3>
+                        <p>
+                            JSON est universel : vous pouvez partager vos données avec n'importe quelle application 
+                            (mobile, web, desktop) dans n'importe quel langage !
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <h3 style="color: var(--accent-danger);"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> Tests et développement</h3>
+                        <p>
+                            Créez des jeux de données de test en JSON, importez-les rapidement pour tester votre application, 
+                            supprimez, recommencez → gain de temps énorme !
+                        </p>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 3rem;" role="complementary" aria-label="Cas d'usage">
+                    <p><strong><i class="bi bi-lightbulb-fill" aria-hidden="true"></i> Cas d'usage concret pour un salon de coiffure :</strong></p>
+                    <ul style="line-height: 2;">
+                        <li>💾 <strong>Backup quotidien</strong> : Chaque soir, exporter les clients en JSON automatiquement</li>
+                        <li>🔄 <strong>Changement de logiciel</strong> : Exporter depuis l'ancien système, importer dans le nouveau</li>
+                        <li>📊 <strong>Analyse de données</strong> : Exporter en JSON pour analyser dans Excel ou Python</li>
+                        <li>🧪 <strong>Environnement de test</strong> : Créer une copie de la BDD pour tester sans risque</li>
+                        <li>☁️ <strong>Synchronisation multi-sites</strong> : Partager les données entre plusieurs salons</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================
+             SECTION 6 : CONSEILS
+        ============================================= -->
+        <section class="section-card fade-in-section" aria-labelledby="section6-title">
+            <div class="section-header">
+                <i class="bi bi-bookmark-check-fill section-icon" aria-hidden="true"></i>
+                <h2 class="section-title" id="section6-title">6. Conseils pratiques pour les débutants</h2>
+            </div>
+            <div class="section-content">
+                <div class="alert-custom" role="alert">
+                    <p><strong><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i> Points d'attention :</strong></p>
+                    <ul style="line-height: 2;">
+                        <li>⚠️ Toujours <strong>tester sur une copie</strong> avant de manipuler la vraie base de données</li>
+                        <li>💾 Créer des <strong>backups réguliers</strong> avant toute opération de suppression</li>
+                        <li>🔒 Protéger les fichiers JSON avec des <strong>mots de passe</strong> (données sensibles)</li>
+                        <li>📝 Documenter vos exports : date, version, contenu (ajouter des métadonnées dans le JSON)</li>
+                        <li>🧪 Tester l'import après chaque export pour vérifier que tout fonctionne</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 2rem; color: var(--accent-primary);"><i class="bi bi-tools" aria-hidden="true"></i> Outils recommandés :</h3>
+                
+                <div class="row" style="margin-top: 1.5rem;">
+                    <div class="col-md-4">
+                        <article class="client-card">
+                            <h4 class="client-name">🔧 phpMyAdmin</h4>
+                            <p class="client-info">Interface web pour gérer MySQL facilement</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="client-card">
+                            <h4 class="client-name">📝 VSCode</h4>
+                            <p class="client-info">Éditeur de code avec coloration JSON</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="client-card">
+                            <h4 class="client-name">🔍 JSONLint</h4>
+                            <p class="client-info">Vérifier la validité de vos fichiers JSON</p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 3rem;" role="complementary" aria-label="Pour aller plus loin">
+                    <p><strong><i class="bi bi-rocket-takeoff-fill" aria-hidden="true"></i> Pour aller plus loin :</strong></p>
+                    <ul style="line-height: 2;">
+                        <li>🎯 Automatiser les exports avec des <strong>CRON jobs</strong> (tâches planifiées)</li>
+                        <li>📦 Compresser les fichiers JSON en <strong>.zip</strong> pour économiser de l'espace</li>
+                        <li>🔐 Chiffrer les backups JSON avec <strong>OpenSSL</strong> pour la sécurité</li>
+                        <li>☁️ Envoyer automatiquement les backups sur <strong>Google Drive ou Dropbox</strong></li>
+                        <li>📧 Recevoir des <strong>emails de confirmation</strong> après chaque backup réussi</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Bouton Retour en Haut Époustouflant -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut de la page">
+        <i class="bi bi-rocket-takeoff-fill" aria-hidden="true"></i>
+        <span class="back-to-top-text">Retour en haut 🚀</span>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <p>📚 Guide JSON pour débutants - Gestion de salon de coiffure</p>
+        <p>💻 Créé avec HTML5, CSS3, Bootstrap 5.3.0 & JavaScript</p>
+        <p>© 2025 MODE 83 - Formation DWWM</p>
+    </footer>
+
+    <!-- Bootstrap 5.3.0 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript externe -->
+    <script src="js/script.js"></script>
+</body>
+</html>
